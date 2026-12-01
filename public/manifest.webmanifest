@@ -1,0 +1,19 @@
+{
+  "name": "Bar'Bu — caisse du bar",
+  "short_name": "Bar'Bu",
+  "description": "Ton solde, tes recharges et la carte du bar Bar'Bu.",
+  "lang": "fr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fcfaf4",
+  "theme_color": "#104614",
+  "categories": ["food", "finance", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
