@@ -3,9 +3,9 @@
 Site d'encaissement du Bar'Bu (commission du BDE Centrale Méditerranée) : caisse sur les ordis du bar,
 comptes prépayés des membres, recharges par virement, stocks, stats, mode hors ligne.
 
-- **En ligne :** https://barbu-centrale.netlify.app
+- **En ligne :** GitHub Pages (adresse en `https://<compte>.github.io/barbu/`)
 - **Données :** Supabase (projet `mbotzdbjnzdjxysfqajl`) : base Postgres, connexion, temps réel.
-- **Hébergement :** Netlify, mis à jour automatiquement à chaque modification poussée sur GitHub.
+- **Hébergement :** GitHub Pages, mis en ligne automatiquement à chaque modification de `main` (`.github/workflows/pages.yml`).
 
 ## Organisation du code
 
