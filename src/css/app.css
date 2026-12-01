@@ -1,7 +1,7 @@
 /* VOICE: caisse pro, calme et rapide ; rien ne distrait pendant le rush
    IDEA: le ticket de caisse : papier blanc, chiffres nets, une seule couleur pour l'action
    PICTURE: l'écran de caisse lui-même, trois colonnes blanches sur fond gris très clair
-   COLOUR and TYPE: blanc, vert Bar'Bu pour l'action, rouge pour la marque ; Archivo pour le texte, Space Grotesk pour les chiffres, Anton pour BARBU
+   COLOUR and TYPE: blanc, vert Bar'Bu pour l'action, rouge pour la marque ; police du système (comme une appli native) pour tout le texte, Anton pour la marque, Anton pour BARBU
    LAYOUT: barre blanche fine, caisse en 3 colonnes, 2 sous 1100px, 1 sous 700px */
 :root {
   color-scheme: light dark;
@@ -27,7 +27,8 @@
   --badsoft: light-dark(#fdecec, #351316);
   --sh: 0 1px 2px rgba(16, 24, 40, 0.05), 0 1px 3px rgba(16, 24, 40, 0.04);
   --shl: 0 12px 32px rgba(16, 24, 40, 0.14);
-  --hf: 'Space Grotesk', Archivo, system-ui, sans-serif;
+  --uf: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --hf: var(--uf);
 }
 :root[data-theme='light'] {
   color-scheme: light;
@@ -47,7 +48,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font:
-    15px/1.5 Archivo,
+    15px/1.5 var(--uf),
     system-ui,
     sans-serif;
   overflow-x: clip;
@@ -59,7 +60,7 @@ h2,
 .solde,
 .tot b,
 .kpi b {
-  font-family: Archivo, system-ui, sans-serif;
+  font-family: var(--uf);
   font-weight: 700;
   line-height: 1.08;
   margin: 0;
@@ -793,7 +794,7 @@ main {
 .solde small {
   display: block;
   font:
-    500 12px Archivo,
+    500 12px var(--uf),
     sans-serif;
   color: var(--mut);
   letter-spacing: 0;
@@ -1753,7 +1754,7 @@ button.cd.on {
 }
 .org-c b {
   font:
-    700 15px Archivo,
+    700 15px var(--uf),
     sans-serif;
 }
 .org-c span {
@@ -5128,7 +5129,7 @@ label {
   --ink: #14201a;
   --mu: #5e6a5f;
   --ln: #e6dfcc;
-  font-family: Inter, Archivo, system-ui, sans-serif;
+  font-family: var(--uf);
   color: var(--ink);
   color-scheme: light;
   max-width: 440px;
@@ -5163,7 +5164,7 @@ label {
   color: var(--r);
 }
 .ma .num {
-  font-family: 'Inter Tight', Inter, sans-serif;
+  font-family: var(--uf);
   letter-spacing: -0.03em;
 }
 .ma-scr {
@@ -5203,7 +5204,7 @@ label {
 .ma-ttl {
   margin: 0;
   flex: 1;
-  font-family: Fraunces, Georgia, serif;
+  font-family: var(--uf);
   font-weight: 900;
   font-size: 40px;
   letter-spacing: -0.02em;
@@ -5259,7 +5260,7 @@ label {
 .ma-big {
   display: flex;
   align-items: baseline;
-  font-family: 'Inter Tight', Inter, sans-serif;
+  font-family: var(--uf);
   letter-spacing: -0.045em;
   color: #fff;
   margin-top: 2px;
@@ -5492,7 +5493,7 @@ label {
 }
 .ma-bt b {
   flex: 1;
-  font-family: Fraunces, Georgia, serif;
+  font-family: var(--uf);
   font-weight: 900;
   font-size: 18px;
   color: var(--gold);
@@ -5551,7 +5552,7 @@ label {
   padding: 16px 16px 14px;
 }
 .ma-st {
-  font-family: Fraunces, Georgia, serif;
+  font-family: var(--uf);
   font-weight: 900;
   font-size: 18px;
 }
@@ -5636,7 +5637,7 @@ label {
 }
 .ma-row em {
   font-style: normal;
-  font-family: 'Inter Tight', Inter, sans-serif;
+  font-family: var(--uf);
   font-size: 19px;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -5719,7 +5720,7 @@ label {
   color: #fff;
   padding: 0 14px;
   font:
-    600 15px Inter,
+    600 15px var(--uf),
     sans-serif;
   outline: none;
   box-shadow: none;
@@ -5732,7 +5733,7 @@ label {
 }
 .ma-h2 {
   margin: 22px 0 10px;
-  font-family: Fraunces, Georgia, serif;
+  font-family: var(--uf);
   font-weight: 900;
   font-size: 22px;
   color: var(--g);
@@ -5891,7 +5892,7 @@ label {
 }
 .ma-ops h2 {
   margin: 0;
-  font-family: Fraunces, Georgia, serif;
+  font-family: var(--uf);
   font-weight: 900;
   font-size: 18px;
 }
@@ -5936,7 +5937,7 @@ label {
 }
 .ma-op em {
   font-style: normal;
-  font-family: 'Inter Tight', Inter, sans-serif;
+  font-family: var(--uf);
   font-size: 17px;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -6509,4 +6510,152 @@ td.est,
   .vtog {
     display: none;
   }
+}
+
+/* ==========================================================================
+   Boutons — style final (remplace les réglages précédents)
+   Sobres et plats : texte centré, une seule action principale verte par zone,
+   le reste en boutons secondaires bordés. Plus grands sur écran tactile.
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid light-dark(#d0d5dd, #3a404a);
+  border-radius: 6px;
+  background: var(--btnbg, light-dark(#fff, #2a2f37));
+  color: var(--ink);
+  font: 500 13px/1.2 var(--uf);
+  letter-spacing: 0;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: none;
+  filter: none;
+  transition: background-color 0.12s, border-color 0.12s, color 0.12s;
+}
+.btn:hover:not(:disabled) {
+  background: light-dark(#f2f4f7, #343a44);
+  filter: none;
+}
+.btn:active:not(:disabled) {
+  background: light-dark(#e9ecf0, #3c434e);
+}
+.btn:disabled {
+  opacity: 0.45;
+}
+.btn.sm {
+  min-height: 26px;
+  padding: 0 9px;
+  font-size: 12px;
+}
+.btn.big {
+  min-height: 40px;
+  padding: 0 18px;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+/* action principale */
+.btn.acc,
+.btn.ok2 {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: #fff;
+  box-shadow: none;
+}
+.btn.acc:hover:not(:disabled),
+.btn.ok2:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--acc) 86%, #000);
+  border-color: color-mix(in srgb, var(--acc) 86%, #000);
+}
+/* secondaires : même apparence pour « ghost » et « dark » */
+.btn.ghost,
+.btn.dark,
+.btn.plain {
+  background: var(--btnbg, light-dark(#fff, #2a2f37));
+  border-color: light-dark(#d0d5dd, #3a404a);
+  color: var(--ink);
+  box-shadow: none;
+}
+.btn.ghost:hover:not(:disabled),
+.btn.dark:hover:not(:disabled),
+.btn.plain:hover:not(:disabled) {
+  background: light-dark(#f2f4f7, #343a44);
+}
+/* actions risquées : texte rouge, puis rouge plein quand il faut confirmer */
+.btn.danger,
+.btn.neg-btn,
+.btn.force {
+  background: var(--btnbg, light-dark(#fff, #2a2f37));
+  border-color: color-mix(in srgb, var(--bad) 45%, transparent);
+  color: var(--bad);
+}
+.btn.danger:hover:not(:disabled),
+.btn.neg-btn:hover:not(:disabled),
+.btn.force:hover:not(:disabled) {
+  background: var(--badsoft);
+}
+.btn.warn,
+.btn.force.on,
+.btn.force.on:hover:not(:disabled),
+.btn.danger.arm {
+  background: var(--bad);
+  border-color: var(--bad);
+  color: #fff;
+}
+/* retour Ecocup : deux lignes */
+.btn.eco {
+  flex-direction: column;
+  gap: 1px;
+  min-height: 40px;
+  background: var(--soft);
+  border-color: transparent;
+}
+.btn.eco small {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--mut);
+}
+/* boutons-icônes de la barre du haut : inchangés, simplement centrés */
+.btn.gear,
+.mebtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn.gear,
+.mebtn,
+.who .btn,
+.who .btn.ghost {
+  border-color: transparent;
+  background: transparent;
+  color: inherit;
+}
+/* écrans tactiles : cibles plus grandes */
+@media (pointer: coarse) {
+  .btn {
+    min-height: 40px;
+    font-size: 14px;
+  }
+  .btn.sm {
+    min-height: 34px;
+    font-size: 13px;
+  }
+  .btn.big {
+    min-height: 46px;
+    font-size: 15.5px;
+  }
+}
+/* le style ci-dessus ne doit pas réafficher le menu compact sur grand écran */
+.burger,
+.nlog {
+  display: none;
+}
+.top.compact .burger {
+  display: inline-flex;
+}
+.top.compact .nlog {
+  display: block;
 }
