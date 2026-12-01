@@ -5,7 +5,7 @@
 - Migrations 0001 à 0003 appliquées, fonctions `inviter` et `postes` déployées.
 - Site URL `http://localhost:8000` ; redirections `http://localhost:8000/**` et `http://192.168.1.132:8000/**`.
 - Comptes : Hugues Martens (Président 2026-2027, connexion par lien e-mail) ; poste1, poste2, poste3 créés, sans mot de passe, pas encore liés à un ordi.
-- E-mails : SMTP Brevo (smtp-relay.brevo.com:587, expéditeur « Bar'Bu » <huguesmartens@gmail.com>), modèles en français aux couleurs du Bar'Bu (activation, confirmation, connexion, mot de passe, changement d'adresse, code).
+- E-mails : SMTP Brevo (smtp-relay.brevo.com:587, expéditeur « Bar'Bu » (adresse Gmail du trésorier, à remplacer par une adresse de l'école)), modèles en français aux couleurs du Bar'Bu (activation, confirmation, connexion, mot de passe, changement d'adresse, code).
 - Liens valables 24 h, mot de passe 8 caractères minimum, limite 300 e-mails/heure (Brevo gratuit : 300/jour).
 - Limites par adresse IP relevées (connexions, vérifications) car tout le réseau de l'école partage la même IP.
 - Reste à faire : branchement du site ; à terme, expéditeur sur le domaine de l'école.
